@@ -749,7 +749,8 @@ upng_error upng_decode_image(upng_t *upng) {
 
   uint32_t width = upng->width;
   uint32_t height = upng->height;
-  if (upng->apng_frame_control) {
+  /* an fcTL only describes the frame when the image is an APNG */
+  if (upng->is_apng && upng->apng_frame_control) {
     width = upng->apng_frame_control->width;
     height = upng->apng_frame_control->height;
   }
